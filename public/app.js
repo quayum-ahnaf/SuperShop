@@ -204,7 +204,7 @@ function App() {
       try { await refreshLatest.current(); } catch { Connection(true); }
       finally { running = false; }
     };
-    const timer = setInterval(update, 5000);
+    const timer = setInterval(update, 10000);
     window.addEventListener("focus", update);
     window.addEventListener("online", update);
     document.addEventListener("visibilitychange", update);

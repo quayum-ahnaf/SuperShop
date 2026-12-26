@@ -158,7 +158,7 @@ export async function handler(req, res) {
     if (path === "/health" && req.method === "GET") {
         res.setHeader("Content-Type", "application/json");
         res.setHeader("Cache-Control", "no-store");
-        return res.end(JSON.stringify({ service: "smartbazar", apiVersion: 1, storage: "shared-server", refreshSeconds: 5 }));
+        return res.end(JSON.stringify({ service: "smartbazar", apiVersion: 1, storage: "shared-server", refreshSeconds: 10 }));
     }
     if (Object.hasOwn(files, path)) {
         res.setHeader("Content-Type", path.endsWith(".js")
