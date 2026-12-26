@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [{
+    "src": "api/index.mjs",
+    "use": "@vercel/node",
+    "config": {"includeFiles": ["public/**", "node_modules/htm/**", "node_modules/lucide/dist/umd/lucide.min.js", "node_modules/qrcode-generator/dist/qrcode.mjs", "node_modules/@fontsource-variable/**/*.woff2"]}
+  }],
+  "routes": [{"src":"/(.*)","dest":"/api/index.mjs?route=/$1"}]
+}

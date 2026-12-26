@@ -1,0 +1,29 @@
+name: Initialize Supabase
+on:
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: 'Install demo accounts and catalog? Use false for a real store.'
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  initialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DATABASE_CA: ${{ secrets.DATABASE_CA }}
+      ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+      DEMO: ${{ inputs.demo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run cloud:setup

@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.db*
+.browser/
+*.sqlite*
+
+.env.cloud
+desktop-package/
+downloads/
+
+mobile-package/

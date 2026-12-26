@@ -1,0 +1,44 @@
+{
+  "name": "supershop",
+  "version": "1.0.0",
+  "description": "SmartBazar supermarket operations and grocery planning",
+  "main": "server.ts",
+  "scripts": {
+    "test": "node --test test.mjs recipes.test.mjs",
+    "recipe-review": "node recipe-review.browser.mjs",
+    "start": "node --env-file-if-exists=.env server.ts",
+    "seed": "node --env-file-if-exists=.env server.ts seed",
+    "browser": "node browser.mjs",
+    "bangla": "node bangla.mjs",
+    "verify": "npm test && npm run browser && npm run bangla && npm run recipe-review",
+    "recipes": "node --env-file-if-exists=.env import-recipes.mjs",
+    "cloud:setup": "node --env-file-if-exists=.env.cloud cloud/setup.mjs",
+    "cloud:start": "node --env-file-if-exists=.env.cloud cloud/local.mjs",
+    "cloud:test": "node --test cloud.test.mjs",
+    "cloud:browser": "node cloud-sync.browser.mjs",
+    "cloud:import": "node --env-file-if-exists=.env.cloud cloud/import-sqlite.mjs",
+    "cloud:import-test": "node --test cloud-import.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/noto-sans-bengali": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "htm": "^3.1.1",
+    "lucide": "^1.94.0",
+    "pg": "^8.23.1",
+    "preact": "^11.3.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "playwright-core": "^1.51.1",
+    "prettier": "^3.5.3",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
