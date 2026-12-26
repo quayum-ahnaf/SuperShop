@@ -1,0 +1,47 @@
+name: Build Android APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Retain development signing key for app updates
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: smartbazar-android-debug-key-v1
+      - name: Test native bridge
+        run: node --test tests/bridge.test.mjs
+      - name: Compile, test and lint Android app
+        run: gradle --no-daemon testDebugUnitTest lintDebug assembleDebug
+      - name: Name downloadable APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk SmartBazar-Android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SmartBazar-Android-APK
+          path: SmartBazar-Android.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-test-reports
+          path: app/build/reports/
+          if-no-files-found: ignore
