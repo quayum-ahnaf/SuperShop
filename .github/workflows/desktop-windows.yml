@@ -1,0 +1,57 @@
+name: Build Windows desktop app
+on:
+  push:
+    paths:
+      - 'desktop-package/SmartBazar-Desktop/**'
+      - '.github/workflows/desktop-windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    defaults:
+      run:
+        working-directory: desktop-package/SmartBazar-Desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: desktop-package/SmartBazar-Desktop/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Test application behavior
+        run: npm test
+      - name: Build desktop runtime
+        run: npm run build
+      - name: Test bundled backend and restart persistence
+        run: npm run test:backend
+      - name: Build installer and portable executable
+        run: npm run dist:win
+      - name: Smoke test packaged Electron app twice
+        shell: pwsh
+        run: |
+          $env:SMARTBAZAR_SMOKE_DATA = Join-Path $env:RUNNER_TEMP 'smartbazar-smoke-data'
+          New-Item -ItemType Directory -Force -Path $env:SMARTBAZAR_SMOKE_DATA | Out-Null
+          $desktopExe = Join-Path $PWD 'release\win-unpacked\SmartBazar.exe'
+          foreach ($pass in 1,2) {
+            $env:SMARTBAZAR_EXPECT_PERSISTENCE = if ($pass -eq 2) { '1' } else { '0' }
+            $process = Start-Process -FilePath $desktopExe -ArgumentList '--smoke-test' -WindowStyle Hidden -PassThru
+            if (-not $process.WaitForExit(90000)) {
+              Stop-Process -Id $process.Id
+              throw "Desktop smoke test timed out on pass $pass"
+            }
+            $process.Refresh()
+            if ($process.ExitCode -ne 0) { throw "Desktop smoke test failed on pass $pass with exit code $($process.ExitCode)" }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SmartBazar-Windows-x64
+          path: desktop-package/SmartBazar-Desktop/release/*.exe
+          if-no-files-found: error
+          retention-days: 30

@@ -63,7 +63,7 @@ Visit `/health` on your website. It should return `service: "smartbazar"` and `a
 
 ## 5. Connect the desktop
 
-Build `SmartBazar-Desktop-Sync.zip` using its included Windows GitHub Actions workflow. Start the resulting EXE and enter your website address. It checks `/health`, saves the address and opens the same UI. **Connection → Change server** changes it later.
+Open the repository's **Actions → Build Windows desktop app** workflow and download the `SmartBazar-Windows-x64` artifact from a successful run. Extract it, start either EXE and enter `https://super-shop-dxpr.vercel.app`. It checks `/health`, saves the address and opens the same UI. **Connection → Change server** changes it later.
 
 No SQLite database is used during normal desktop operation. An older offline desktop database is not automatically uploaded: migrate the authoritative copy using the importer if needed. Login sessions and language preferences are per device. A signed-in user's saved records are server-side; an in-progress cart screen is a local editing draft until saved/refreshed.
 

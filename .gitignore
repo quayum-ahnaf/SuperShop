@@ -5,7 +5,6 @@ node_modules/
 *.sqlite*
 
 .env.cloud
-desktop-package/
 downloads/
 
 mobile-package/

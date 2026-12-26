@@ -1,0 +1,67 @@
+{
+  "name": "smartbazar-desktop",
+  "version": "1.1.0",
+  "description": "SmartBazar shared-server desktop client for Vercel and Supabase",
+  "author": "SmartBazar",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=24.16.0 <25"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs && node --test desktop/connection.test.mjs",
+    "test:backend": "node scripts/backend-smoke.mjs",
+    "start": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "@fontsource-variable/noto-sans-bengali": "5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "htm": "3.1.1",
+    "lucide": "1.94.0",
+    "preact": "11.3.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "build": {
+    "appId": "com.smartbazar.desktop",
+    "productName": "SmartBazar",
+    "asar": false,
+    "npmRebuild": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "SmartBazar-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
