@@ -32,7 +32,17 @@ jobs:
       - name: Test bundled backend and restart persistence
         run: npm run test:backend
       - name: Build installer and portable executable
-        run: npm run dist:win
+        shell: pwsh
+        run: |
+          npm run dist:win 2>&1 | Tee-Object -FilePath build.log
+          $buildExit = $LASTEXITCODE
+          if ($buildExit -ne 0) {
+            '### Desktop packaging error' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            '```text' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            Get-Content build.log -Tail 80 | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            '```' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            exit $buildExit
+          }
       - name: Smoke test packaged Electron app twice
         shell: pwsh
         run: |
