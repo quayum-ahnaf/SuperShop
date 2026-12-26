@@ -53,15 +53,18 @@
             "x64"
           ]
         }
-      ],
-      "artifactName": "SmartBazar-${version}-${arch}-${target}.${ext}"
+      ]
     },
     "nsis": {
+      "artifactName": "SmartBazar-${version}-${arch}-nsis.${ext}",
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "SmartBazar-${version}-${arch}-portable.${ext}"
     }
   }
 }
